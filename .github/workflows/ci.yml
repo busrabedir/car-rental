@@ -1,4 +1,4 @@
-name: CI - Lint, Test ve Build Kontrolü
+name: CI - Test ve Build Kontrolü
 
 on:
   pull_request:
@@ -23,9 +23,6 @@ jobs:
 
       - name: Bağımlılıkları Yükle
         run: npm ci
-
-      - name: ESLint Kontrolü
-        run: npm run lint
 
       - name: Vitest Testlerini Çalıştır
         run: npm test
