@@ -1,0 +1,31 @@
+name: CI - Test ve Build Kontrolü
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  quality-check:
+    name: Test ve Build Kontrolü
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodu Çek
+        uses: actions/checkout@v4
+
+      - name: Node.js Kurulumu
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Bağımlılıkları Yükle
+        run: npm ci
+
+      - name: Vitest Testlerini Çalıştır
+        run: npm test
+
+      - name: Production Build Kontrolü
+        run: npm run build
